@@ -53,7 +53,7 @@ internal static class Mods
                 foreach (var recipe in recipes) { freeRecipes.Add(recipe); }
                 if (reportedMissing.Add(talent))
                 {
-                    Log.Info($"Talent {talent} isn't in any talent tree (another mod overrides the medic tree), its recipes are unlocked for everyone.");
+                    Log.Info($"Talent {talent} isn't in any talent tree (the plugin couldn't place it), its recipes are unlocked for everyone.");
                 }
             }
         }

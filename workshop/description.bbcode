@@ -45,12 +45,8 @@ The Medkit fits into medic uniform pockets, and the IFAK also into toolbelts and
 [h2]Custom code[/h2]
 The uniform pockets, the repaints that keep the contents and the other features above are a code plugin (C#, source on GitHub). The game asks you to confirm before enabling the mod. In multiplayer, every player has to subscribe here: mods with code can't be downloaded from a server.
 
-[h2]Override warning: medic talent tree[/h2]
-This mod [b]overrides the medic talent tree[/b]. If another mod also changes the medic tree (e.g. NTCS Grafting), only one tree is used, and the load order decides which: mods [b]higher[/b] in the mod list take priority.
-
-Other mods overriding the medic talent tree won't cause problems, but keep the load order in mind. If that's not an option, use [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3841441003][b]Medkits Assorted Lite[/b][/url].
-
-If another mod that overrides the medic talent tree is [b]higher[/b] in the load order than this one, the mod detects that the talents are missing and removes the blueprint restriction from talent-locked items.
+[h2]Medic talent tree[/h2]
+The two talents are added by the plugin to whichever medic talent tree is loaded: the mod [b]doesn't override the tree[/b] and works with mods that change it (e.g. NTCS Grafting) in any load order. If such a mod has rearranged the tree so that a talent has no place in it, the talent is left out and its items are unlocked for everyone.
 
 [h2]Medkits Assorted Lite[/h2]
 A lightweight version of this mod with [b]no code and no XML overrides[/b]. It has the same items (except the surgical kits), without talents: anyone can fabricate everything. Saves work with both versions, but [b]don't enable both at once[/b].

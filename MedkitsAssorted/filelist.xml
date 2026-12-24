@@ -13,7 +13,6 @@
   <Item file="%ModDir%/Items/largesurgicalkit_white.xml" />
   <Item file="%ModDir%/Items/basicsurgicalkit_white.xml" />
   <Talents file="%ModDir%/Talents/Talents.xml" />
-  <TalentTrees file="%ModDir%/Talents/TalentTrees.xml" />
   <Text file="%ModDir%/Texts/English.xml" />
   <Text file="%ModDir%/Texts/Polish.xml" />
   <Other file="%ModDir%/Images/medkit.png" />

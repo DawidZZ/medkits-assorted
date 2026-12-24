@@ -2,7 +2,7 @@
 
 A Barotrauma mod adding new medkits: portable containers that accept only medical items.
 Works on the vanilla game and is compatible with Neurotrauma and Neurotrauma CS and their addons
-(mods that change the medic talent tree need attention, see [Medic talent tree override](#medic-talent-tree-override)).
+(also with mods that change the medic talent tree, see [Medic talent tree](#medic-talent-tree)).
 
 **Steam Workshop:** https://steamcommunity.com/sharedfiles/filedetails/?id=3841432149
 
@@ -53,22 +53,17 @@ Optional:
 | [Neurotrauma](https://steamcommunity.com/sharedfiles/filedetails/?id=3190189044) or [Neurotrauma CS](https://steamcommunity.com/sharedfiles/filedetails/?id=3744761298) | Large Surgical Kit (with the Always Prepared talent); the medkits accept NT medical items |
 | [Neurotrauma CS](https://steamcommunity.com/sharedfiles/filedetails/?id=3744761298) | Basic Surgical Kit, which enables the surgical tool buttons in the NTCS health menu |
 
-## Medic talent tree override
+## Medic talent tree
 
-> [!WARNING]
-> The mod **overrides the whole medic talent tree** to add two talents: First Responder (an alternative to Medical
-> Expertise) and Always Prepared (second row of the main tree). Their recipes unlock the First Responder Tactical Vest,
-> the Medical Backpack, the Large Medical Bag and, with Neurotrauma, the Large Surgical Kit.
+The mod adds two talents to the medic talent tree: First Responder (an alternative to Medical Expertise) and Always
+Prepared (second row of the main tree). Their recipes unlock the First Responder Tactical Vest, the Medical Backpack,
+the Large Medical Bag and, with Neurotrauma, the Large Surgical Kit.
 
-Barotrauma uses only one version of a talent tree. If another enabled mod also changes the medic tree (e.g.
-NTCS Grafting), the game keeps the tree from the mod with the highest priority. In the mod list, mods **higher up**
-take priority. Choose with the load order:
-
-- **Medkits Assorted above the other mod**: you get this mod's talents, but the other mod's changes to the medic tree are lost.
-- **Medkits Assorted below the other mod**: the other mod's tree wins and First Responder and Always Prepared can't
-  be picked. The mod notices that its talents aren't in any tree and unlocks their items for
-  everyone. If you'd rather avoid the tree override altogether, use
-  **Medkits Assorted Lite** ([Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3841441003) · [GitHub](https://github.com/DawidZZ/medkits-assorted-lite)) instead.
+The talents are added by the plugin to whichever medic tree is loaded, so the mod **doesn't override the tree** and
+works with mods that change it (e.g. NTCS Grafting), in any load order. If another mod has rearranged the rows, a
+talent goes into the last row of its subtree; if the subtree is missing, the talent is left out and its items are
+unlocked for everyone. With Coolers Assorted enabled, its Slightly Used
+talent is added the same way.
 
 ## Medkits Assorted Lite
 
