@@ -4,8 +4,14 @@ namespace MedkitsAssorted;
 
 internal static class Config
 {
-    public static readonly Identifier Medkit = "mka_medkit".ToIdentifier();
-    public static readonly Identifier Ifak = "mka_ifak".ToIdentifier();
+    /// <summary>
+    /// Items with this tag fit the pockets of medic uniforms (<see cref="MedicClothes"/>) and open from there.
+    /// Other mods can use it too (the Medkit has it).
+    /// </summary>
+    public static readonly Identifier MedicPocketTag = "mka_medicpocket".ToIdentifier();
+
+    /// <summary>Items with this tag fit the small-item pockets of any uniform and open from there (the IFAK has it).</summary>
+    public static readonly Identifier UniformPocketTag = "mka_uniformpocket".ToIdentifier();
 
     /// <summary>Clothes whose pockets accept the Medkit. Missing ones (e.g. surgeonclothes without Surgery Plus) never show up.</summary>
     public static readonly HashSet<Identifier> MedicClothes = new()
@@ -17,7 +23,7 @@ internal static class Config
         "surgeonclothes".ToIdentifier(), // NT Surgery Plus / NTCS Surgery Plus
     };
 
-    /// <summary>Pocket rule the IFAK is added to.</summary>
+    /// <summary>Uniform pocket rules that accept <see cref="UniformPocketTag"/> items: the ones for small items.</summary>
     public static readonly string[] PocketRuleTags = { "smallitem", "medical", "chem" };
 
     public static readonly Identifier LargeSurgicalKit = "mka_largesurgicalkit".ToIdentifier();

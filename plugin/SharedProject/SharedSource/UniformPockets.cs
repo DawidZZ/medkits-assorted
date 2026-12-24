@@ -5,8 +5,9 @@ using HarmonyLib;
 namespace MedkitsAssorted;
 
 /// <summary>
-/// The Medkit fits the pockets of medic uniforms and the IFAK the small-item pockets of any uniform: the kits'
-/// identifiers are added to the uniforms' containable item rules when the containers load.
+/// Items tagged <c>mka_medicpocket</c> (the Medkit) fit the pockets of medic uniforms, and items tagged
+/// <c>mka_uniformpocket</c> (the IFAK) the small-item pockets of any uniform: the tags are added to the uniforms'
+/// containable item rules when the containers load. Other mods can tag their items to use this.
 /// </summary>
 [HarmonyPatch(typeof(ItemContainer), nameof(ItemContainer.OnItemLoaded))]
 internal static class UniformPockets
@@ -39,11 +40,11 @@ internal static class UniformPockets
 
         foreach (var rule in container.ContainableItems)
         {
-            if (medic) { AddToRule(rule, Config.Medkit.Value); }
+            if (medic) { AddToRule(rule, Config.MedicPocketTag.Value); }
             if (uniform && IsPocketRule(rule))
             {
-                AddToRule(rule, Config.Ifak.Value);
-                Log.ReportOnce("ifak:" + clothing.Prefab.Identifier, "IFAK fits the pockets of: " + clothing.Prefab.Identifier);
+                AddToRule(rule, Config.UniformPocketTag.Value);
+                Log.ReportOnce("pocket:" + clothing.Prefab.Identifier, "Uniform pocket items fit the pockets of: " + clothing.Prefab.Identifier);
             }
         }
     }

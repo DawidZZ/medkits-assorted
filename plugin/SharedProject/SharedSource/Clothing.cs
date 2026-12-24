@@ -18,12 +18,13 @@ internal static class Clothing
 
     public static bool IsMedicClothing(Item item) => Config.MedicClothes.Contains(item.Prefab.Identifier);
 
-    public static bool FitsPocketOf(Identifier itemIdentifier, Item clothing)
-    {
-        if (itemIdentifier == Config.Medkit) { return IsMedicClothing(clothing); }
-        if (itemIdentifier == Config.Ifak) { return IsUniform(clothing); }
-        return false;
-    }
+    /// <summary>Items that go into uniform pockets and open from there (by tag, so other mods' items can join).</summary>
+    public static bool IsPocketContainer(Item item) =>
+        item.HasTag(Config.MedicPocketTag) || item.HasTag(Config.UniformPocketTag);
+
+    public static bool FitsPocketOf(Item item, Item clothing) =>
+        (item.HasTag(Config.MedicPocketTag) && IsMedicClothing(clothing)) ||
+        (item.HasTag(Config.UniformPocketTag) && IsUniform(clothing));
 
     /// <summary>Does a comma-separated identifier list contain the identifier (case-insensitive)?</summary>
     public static bool ListContains(string? joined, string identifier) =>

@@ -7,7 +7,7 @@ using Microsoft.Xna.Framework;
 namespace MedkitsAssorted;
 
 /// <summary>
-/// A Medkit or IFAK in a uniform pocket opens when hovered, like an item in the main inventory, and is drawn to the
+/// A pocket container (Medkit, IFAK or another mod's item with the pocket tags) in a uniform pocket opens when hovered, like an item in the main inventory, and is drawn to the
 /// left of the pocket instead of below it. Runs after CharacterInventory.Update of the controlled character.
 /// </summary>
 [HarmonyPatch(typeof(CharacterInventory), nameof(CharacterInventory.Update), typeof(float), typeof(Camera), typeof(bool))]
@@ -69,14 +69,13 @@ internal static class NestedInventory
 
     // --- Which items ---
 
-    private static bool IsMedkit(Item? item) =>
-        item is { Removed: false } && (item.Prefab.Identifier == Config.Medkit || item.Prefab.Identifier == Config.Ifak);
+    private static bool IsMedkit(Item? item) => item is { Removed: false } && Clothing.IsPocketContainer(item);
 
     private static bool IsInCharactersPocket(Item item, Character character)
     {
         if (item.ParentInventory is not ItemInventory pocket) { return false; }
         if (pocket.Owner is not Item clothing) { return false; }
-        if (!Clothing.FitsPocketOf(item.Prefab.Identifier, clothing)) { return false; }
+        if (!Clothing.FitsPocketOf(item, clothing)) { return false; }
         var owner = clothing.ParentInventory?.Owner;
         return owner != null && owner.ID == character.ID;
     }

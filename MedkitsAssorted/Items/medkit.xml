@@ -2,7 +2,7 @@
 <Items>
 
   <!-- Medkit -->
-  <Item name="" identifier="mka_medkit" category="Medical" tags="mediumitem,mobilecontainer,medkitsassorted" canflipx="false" showcontentsintooltip="true" scale="0.24" fireproof="true" description="" impactsoundtag="impact_soft">
+  <Item name="" identifier="mka_medkit" category="Medical" tags="mediumitem,mobilecontainer,medkitsassorted,mka_medicpocket" canflipx="false" showcontentsintooltip="true" scale="0.24" fireproof="true" description="" impactsoundtag="impact_soft">
     <PreferredContainer primary="medcab" spawnprobability="0.1" />
     <Fabricate suitablefabricators="fabricator" requiredtime="20">
       <RequiredSkill identifier="medical" level="20" />
