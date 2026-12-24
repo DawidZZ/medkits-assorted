@@ -9,10 +9,10 @@ using HarmonyLib;
 namespace MedkitsAssorted;
 
 /// <summary>
-/// Adds Slightly Used of Coolers Assorted (when that mod is enabled) to whichever medic talent tree is loaded
+/// Adds Slightly Used of Organ Transport Assorted (when that mod is enabled) to whichever medic talent tree is loaded
 /// (this mod's override, vanilla or another mod's), so no mod has to override the tree for it.
 /// The tree XML is never changed in place: the tree is built from a modified copy, so disabling the plugin or
-/// Coolers and rebuilding the tree restores it.
+/// Organ Transport and rebuilding the tree restores it.
 /// TalentTree and TalentTreesFile are internal to the game, so they're reached through reflection.
 /// </summary>
 internal static class TreeTalents
@@ -20,16 +20,16 @@ internal static class TreeTalents
     private sealed record Injection(Identifier Talent, Identifier SubTree, Identifier Anchor, Func<bool> Enabled);
 
     private static readonly Identifier Job = "medicaldoctor".ToIdentifier();
-    private const string CoolersPackage = "Coolers Assorted";
+    private const string OrganTransportPackage = "Organ Transport Assorted";
     public static readonly Identifier SlightlyUsed = "cla_slightlyused".ToIdentifier();
 
     /// <summary>Each talent joins the row of its anchor talent (as in the former tree override), or the subtree's last row.</summary>
     private static readonly Injection[] Injections =
     {
-        new(SlightlyUsed, "medic".ToIdentifier(), "drsubmarine".ToIdentifier(), CoolersEnabled),
+        new(SlightlyUsed, "medic".ToIdentifier(), "drsubmarine".ToIdentifier(), OrganTransportEnabled),
     };
 
-    /// <summary>Coolers Assorted items that need Slightly Used when it's in a tree.</summary>
+    /// <summary>Organ Transport Assorted items that need Slightly Used when it's in a tree.</summary>
     public static readonly HashSet<Identifier> SlightlyUsedItems = new()
     {
         "cla_perfusionunit".ToIdentifier(),
@@ -48,8 +48,8 @@ internal static class TreeTalents
     /// <summary>False while the plugin unloads, so the tree is rebuilt as it was.</summary>
     private static bool active = true;
 
-    private static bool CoolersEnabled() =>
-        ContentPackageManager.EnabledPackages.All.Any(p => string.Equals(p.Name, CoolersPackage, StringComparison.OrdinalIgnoreCase));
+    private static bool OrganTransportEnabled() =>
+        ContentPackageManager.EnabledPackages.All.Any(p => string.Equals(p.Name, OrganTransportPackage, StringComparison.OrdinalIgnoreCase));
 
     // --- Reflection on the game's internal TalentTree ---
 
@@ -151,7 +151,7 @@ internal static class TreeTalents
 
     /// <summary>
     /// Rebuilds the loaded medic tree if it doesn't have the talents it should (it was built before the plugin
-    /// started, or Coolers was enabled or disabled since). The constructor patch makes the actual change.
+    /// started, or Organ Transport was enabled or disabled since). The constructor patch makes the actual change.
     /// </summary>
     public static void Sync()
     {
@@ -185,7 +185,7 @@ internal static class TreeTalents
         active = true;
     }
 
-    /// <summary>The Coolers perfusion containers need Slightly Used when it's in a tree (their recipes need only skill).</summary>
+    /// <summary>The Organ Transport perfusion containers need Slightly Used when it's in a tree (their recipes need only skill).</summary>
     [HarmonyPatch(typeof(Fabricator), nameof(Fabricator.MissingRequiredRecipe))]
     private static class SlightlyUsedLockPatch
     {
