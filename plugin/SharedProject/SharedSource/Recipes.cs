@@ -11,7 +11,7 @@ namespace MedkitsAssorted;
 internal static class Recipes
 {
     /// <summary>Set while the fabricator UI filters its list (client), so every kit recipe shows up there.</summary>
-    internal static bool FilteringFabricator;
+    internal static bool FilteringFabricator { get; set; }
 
     public static bool IsUnlocked(Character character, Identifier id)
     {

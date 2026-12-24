@@ -48,7 +48,7 @@ internal static class Mods
         {
             foreach (var (talent, recipes) in Config.TalentRecipes)
             {
-                if (TalentTree.JobTalentTrees.Any(tree => tree.TalentIsInTree(talent))) { continue; }
+                if (TreeTalents.IsInAnyTree(talent)) { continue; }
                 missingTalents.Add(talent);
                 foreach (var recipe in recipes) { freeRecipes.Add(recipe); }
                 if (reportedMissing.Add(talent))

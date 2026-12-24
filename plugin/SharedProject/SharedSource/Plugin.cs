@@ -15,6 +15,7 @@ public sealed class Plugin : IBarotraumaPlugin
     {
         // Every [HarmonyPatch] class in this assembly, one at a time; client-only ones exist in the client build only.
         Reflect.PatchAll(Harmony.GetHarmony());
+        TreeTalents.Patch(Harmony.GetHarmony());
         UniformPockets.ApplyToExistingItems();
         TreeTalents.Sync();
 #if CLIENT

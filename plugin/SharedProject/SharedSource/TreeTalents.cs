@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Xml.Linq;
 using Barotrauma;
@@ -11,6 +13,7 @@ namespace MedkitsAssorted;
 /// First Responder and Always Prepared of this mod, and Slightly Used of Coolers Assorted when that mod is enabled.
 /// The tree XML is never changed in place: the tree is built from a modified copy, so disabling the plugin or
 /// Coolers and rebuilding the tree restores it.
+/// TalentTree and TalentTreesFile are internal to the game, so they're reached through reflection.
 /// </summary>
 internal static class TreeTalents
 {
@@ -50,20 +53,65 @@ internal static class TreeTalents
     private static bool CoolersEnabled() =>
         ContentPackageManager.EnabledPackages.All.Any(p => string.Equals(p.Name, CoolersPackage, StringComparison.OrdinalIgnoreCase));
 
-    public static bool IsInAnyTree(Identifier talent) => TalentTree.JobTalentTrees.Any(tree => tree.TalentIsInTree(talent));
+    // --- Reflection on the game's internal TalentTree ---
 
-    [HarmonyPatch(typeof(TalentTree), MethodType.Constructor, typeof(ContentXElement), typeof(TalentTreesFile))]
-    private static class TalentTreeConstructorPatch
+    private static readonly Type? TreeType = AccessTools.TypeByName("Barotrauma.TalentTree");
+    private static readonly Type? TreesFileType = AccessTools.TypeByName("Barotrauma.TalentTreesFile");
+    private static readonly ConstructorInfo? TreeConstructor = TreeType == null || TreesFileType == null ? null
+        : AccessTools.Constructor(TreeType, new[] { typeof(ContentXElement), TreesFileType });
+    private static readonly FieldInfo? JobTalentTreesField = TreeType == null ? null : AccessTools.Field(TreeType, "JobTalentTrees");
+    private static readonly MethodInfo? TalentIsInTreeMethod = TreeType == null ? null : AccessTools.Method(TreeType, "TalentIsInTree", new[] { typeof(Identifier) });
+    private static readonly PropertyInfo? ConfigElementProperty = TreeType == null ? null : AccessTools.Property(TreeType, "ConfigElement");
+
+    private static bool Available
     {
-        private static void Prefix(ref ContentXElement element)
+        get
         {
-            try
-            {
-                if (built.TryGetValue(element.Element, out var b)) { element = b.Original; }
-                if (Inject(element, out string _) is { } copy) { element = copy; }
-            }
-            catch (Exception e) { Log.ReportOnce("tree:inject", "Failed to add talents to the medic talent tree", e); }
+            bool ok = TreeConstructor != null && JobTalentTreesField != null && TalentIsInTreeMethod != null && ConfigElementProperty != null;
+            if (!ok) { Log.ReportOnce("tree:reflect", "The game's TalentTree changed (game update?), talents can't be added to the medic tree."); }
+            return ok;
         }
+    }
+
+    /// <summary>TalentTree.JobTalentTrees, a PrefabCollection&lt;TalentTree&gt;.</summary>
+    private static object? Collection => JobTalentTreesField?.GetValue(null);
+
+    private static IEnumerable<Prefab> Trees() => (Collection as IEnumerable)?.OfType<Prefab>() ?? Enumerable.Empty<Prefab>();
+
+    private static bool TalentIsInTree(Prefab tree, Identifier talent) => (bool)TalentIsInTreeMethod!.Invoke(tree, new object[] { talent })!;
+
+    private static ContentXElement ConfigElement(Prefab tree) => (ContentXElement)ConfigElementProperty!.GetValue(tree)!;
+
+    private static object? CallCollection(string method, params object[] args)
+    {
+        var collection = Collection ?? throw new InvalidOperationException("TalentTree.JobTalentTrees is null");
+        var m = AccessTools.Method(collection.GetType(), method, args.Select(a => a.GetType() == typeof(bool) ? typeof(bool) : TreeType!).ToArray())
+            ?? throw new MissingMethodException(collection.GetType().FullName, method);
+        return m.Invoke(collection, args);
+    }
+
+    /// <summary>Is the talent in any job's talent tree? False if the trees can't be read.</summary>
+    public static bool IsInAnyTree(Identifier talent) => Available && Trees().Any(tree => TalentIsInTree(tree, talent));
+
+    /// <summary>Patches the TalentTree constructor (not an attribute: the type is internal).</summary>
+    public static void Patch(Harmony harmony)
+    {
+        if (!Available) { return; }
+        try
+        {
+            harmony.Patch(TreeConstructor, prefix: new HarmonyMethod(AccessTools.Method(typeof(TreeTalents), nameof(TreeConstructorPrefix))));
+        }
+        catch (Exception e) { Log.ReportOnce("tree:patch", "Failed to patch the TalentTree constructor", e); }
+    }
+
+    private static void TreeConstructorPrefix(ref ContentXElement element)
+    {
+        try
+        {
+            if (built.TryGetValue(element.Element, out var b)) { element = b.Original; }
+            if (Inject(element, out string _) is { } copy) { element = copy; }
+        }
+        catch (Exception e) { Log.ReportOnce("tree:inject", "Failed to add talents to the medic talent tree", e); }
     }
 
     /// <returns>A copy of the medic tree element with the talents added, or null if there's nothing to add.</returns>
@@ -111,17 +159,21 @@ internal static class TreeTalents
     {
         try
         {
-            if (!TalentTree.JobTalentTrees.TryGet(Job, out TalentTree? tree) || tree == null) { return; }
-            var original = built.TryGetValue(tree.ConfigElement.Element, out var b) ? b.Original : tree.ConfigElement;
+            if (!Available) { return; }
+            var tree = Trees().FirstOrDefault(t => t.Identifier == Job);
+            if (tree == null) { return; }
+            var config = ConfigElement(tree);
+            var original = built.TryGetValue(config.Element, out var b) ? b.Original : config;
             string current = b?.Added ?? "";
             Inject(original, out string wanted); // dry run: the copy is discarded
             if (wanted == current) { return; }
-            if (tree.ContentFile is not TalentTreesFile file) { return; }
+            var file = tree.ContentFile;
+            if (file == null || !TreesFileType!.IsInstanceOfType(file)) { return; }
 
-            bool isOverride = TalentTree.JobTalentTrees.IsOverride(tree);
-            var rebuilt = new TalentTree(original, file);
-            TalentTree.JobTalentTrees.Remove(tree);
-            TalentTree.JobTalentTrees.Add(rebuilt, isOverride);
+            bool isOverride = (bool)CallCollection("IsOverride", tree)!;
+            var rebuilt = (Prefab)TreeConstructor!.Invoke(new object[] { original, file });
+            CallCollection("Remove", tree);
+            CallCollection("Add", rebuilt, isOverride);
             Log.Info(wanted.Length > 0 ? "Talents added to the medic talent tree: " + wanted : "Medic talent tree restored.");
         }
         catch (Exception e) { Log.ReportOnce("tree:sync", "Failed to update the medic talent tree", e); }
