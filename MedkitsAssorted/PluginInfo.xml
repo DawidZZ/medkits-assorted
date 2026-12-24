@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Built by plugin/ (scripts/build-plugin.sh). The DLLs aren't in git: build before testing or publishing. -->
+<PluginInfos notsyncedinmultiplayer="false">
+  <MainAssemblyInfo assemblypath="%ModDir%/Windows/Server/MedkitsAssortedServer.dll" platforms="Windows" targets="Server" />
+  <MainAssemblyInfo assemblypath="%ModDir%/Windows/Client/MedkitsAssortedClient.dll" platforms="Windows" targets="Client" />
+
+  <MainAssemblyInfo assemblypath="%ModDir%/Linux/Server/MedkitsAssortedServer.dll" platforms="Linux" targets="Server" />
+  <MainAssemblyInfo assemblypath="%ModDir%/Linux/Client/MedkitsAssortedClient.dll" platforms="Linux" targets="Client" />
+
+  <MainAssemblyInfo assemblypath="%ModDir%/Mac/Server/MedkitsAssortedServer.dll" platforms="Mac" targets="Server" />
+  <MainAssemblyInfo assemblypath="%ModDir%/Mac/Client/MedkitsAssortedClient.dll" platforms="Mac" targets="Client" />
+</PluginInfos>

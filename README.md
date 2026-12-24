@@ -25,8 +25,8 @@ Works on the vanilla game and is compatible with Neurotrauma and Neurotrauma CS 
 
 | Item | Slots | Carried |
 |---|---|---|
-| IFAK | 4 | inventory slot, one hand, backpack, belt, uniform pocket (LuaCs) |
-| Medkit | 9 | inventory slot, one hand, medic uniform pocket (LuaCs) |
+| IFAK | 4 | inventory slot, one hand, backpack, belt, uniform pocket |
+| Medkit | 9 | inventory slot, one hand, medic uniform pocket |
 | Large Medical Bag | 12 | inventory slot, one hand |
 | Medical Backpack | 3 for medkits and surgical kits, 6 for medical supplies, 3 for any small item; +10 Medical skill | bag slot |
 | Trauma Bag | 20, breaks down in water | one hand |
@@ -36,19 +36,20 @@ Works on the vanilla game and is compatible with Neurotrauma and Neurotrauma CS 
 | Basic Surgical Kit (NTCS) | 4 + 2 for sutures, enables surgical tool buttons in the health menu | inventory slot, one hand |
 
 - **2 medic talents**: First Responder and Always Prepared, unlocking recipes for the bigger kits.
-- **Uniform pockets** (LuaCs): Medkit and IFAK attached to a uniform open straight from there.
+- **Uniform pockets**: Medkit and IFAK attached to a uniform open straight from there.
 - **White surgical kits**: both surgical kits can be repainted white (and back) in a fabricator; the contents stay in
   the kit.
 
 ## Requirements
 
-- **Barotrauma 1.13.5.0** or newer. No other mods are required: all items work on the vanilla game.
+- **Barotrauma 1.15.40.0** or newer. No other mods are required.
+- The mod contains a code plugin (C#, source in `plugin/`). The game asks you to confirm before enabling it, and in
+  multiplayer every player has to subscribe on the Steam Workshop: mods with code can't be downloaded from a server.
 
 Optional:
 
 | Mod | What it adds |
 |---|---|
-| [LuaCsForBarotrauma](https://steamcommunity.com/sharedfiles/filedetails/?id=2559634234) | Medkit and IFAK fit into uniform pockets and can be opened from there |
 | [Neurotrauma](https://steamcommunity.com/sharedfiles/filedetails/?id=3190189044) or [Neurotrauma CS](https://steamcommunity.com/sharedfiles/filedetails/?id=3744761298) | Large Surgical Kit (with the Always Prepared talent); the medkits accept NT medical items |
 | [Neurotrauma CS](https://steamcommunity.com/sharedfiles/filedetails/?id=3744761298) | Basic Surgical Kit, which enables the surgical tool buttons in the NTCS health menu |
 
@@ -65,19 +66,18 @@ take priority. Choose with the load order:
 
 - **Medkits Assorted above the other mod**: you get this mod's talents, but the other mod's changes to the medic tree are lost.
 - **Medkits Assorted below the other mod**: the other mod's tree wins and First Responder and Always Prepared can't
-  be picked. With [LuaCsForBarotrauma](https://steamcommunity.com/sharedfiles/filedetails/?id=2559634234), the mod
-  notices at startup that its talents aren't in any tree and unlocks their items for everyone. Without LuaCs those
-  items can't be fabricated (the medkits themselves work as usual). In that case use
+  be picked. The mod notices that its talents aren't in any tree and unlocks their items for
+  everyone. If you'd rather avoid the tree override altogether, use
   **Medkits Assorted Lite** ([Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3841441003) · [GitHub](https://github.com/DawidZZ/medkits-assorted-lite)) instead.
 
 ## Medkits Assorted Lite
 
-A separate, lightweight version of this mod: pure XML, **no Lua (LuaCs) and no overrides** of game files, so it doesn't
+A separate, lightweight version of this mod: pure XML, **no code and no overrides** of game files, so it doesn't
 conflict with mods that change the medic talent tree.
 
 - Same items and identifiers (`mka_*`), except the surgical kits.
 - No talents: the vest, the Medical Backpack and the Large Medical Bag can be fabricated by anyone.
-- No Lua features: medkits don't fit into uniform pockets.
+- No code: medkits don't fit into uniform pockets.
 - Saves keep working when switching between the two versions. **Don't enable both at once**, they define the same items.
 
 Lite: [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3841441003) · [GitHub](https://github.com/DawidZZ/medkits-assorted-lite)
@@ -86,7 +86,14 @@ Lite: [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=38
 
 ```bash
 scripts/link-localmods.sh   # symlinks the mod to <game>/LocalMods/MedkitsAssorted
+scripts/build-plugin.sh     # builds the plugin (needs the .NET 8 SDK) into MedkitsAssorted/<Platform>/<Client|Server>/
 ```
+
+The code lives in `plugin/`, a plugin project based on the [BaseBaroPlugin](https://github.com/FakeFishGames/BaseBaroPlugin)
+template ([plugin docs](https://regalis11.github.io/BaroModDoc/Plugins/WhatArePlugins.html)): shared code in
+`SharedProject/SharedSource`, client-only code (fabricator UI, NTCS health menu, uniform pockets UI) in
+`ClientProject/ClientSource`. The built DLLs aren't committed: run `scripts/build-plugin.sh` before testing or
+publishing. Up to 1.2.0 the same features were Lua scripts for LuaCsForBarotrauma.
 
 `workshop/` holds the Steam Workshop description (`description.bbcode`, Steam BBCode) and the item infographics it
 embeds (`images/`, copied from `medkits-assorted-infographics/output/medkits-assorted/en/`; recopy after rerunning it).
