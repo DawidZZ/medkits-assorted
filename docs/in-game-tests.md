@@ -19,7 +19,7 @@ Nothing here has run yet: the plugin has not even been compiled (no .NET SDK on 
 ## Features
 - [ ] Medkit fits medic uniform pockets, IFAK any uniform's small pockets (SP and MP, host and client).
 - [ ] Hovering a kit in a pocket opens it to the left of the pocket; it can't be dragged away; it closes when the kit is moved.
-- [ ] Neurotrauma: repaint keeps the contents (also with a full output slot), the Large kit made with the (kit) recipe gets its tools.
+- [ ] Neurotrauma: repaint keeps the contents (also with a full output slot), the Large kit made with the (kit) recipe gets its tools, also when it is taken out of the fabricator at once or when the output is full.
 - [ ] Repaint recipes appear only under Misc in the fabricator.
 - [ ] NTCS: the Basic Surgical Kit enables the surgical tool buttons in the health menu.
 - [ ] Enable and disable the mod a few times without restarting: no errors, the medic tree goes back to vanilla when disabled.

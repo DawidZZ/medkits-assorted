@@ -23,10 +23,12 @@ internal static class SurgicalKits
             }
             if (recipe.TargetItem.Identifier == Config.LargeSurgicalKit && recipe.RequiredItems.Length > 1)
             {
-                KitTools.ScheduleFill(__instance);
+                KitTools.BeginFabrication();
             }
         }
         catch (Exception e) { Log.ReportOnce("kitfab", "Error while fabricating a surgical kit", e); }
         return true;
     }
+
+    private static void Finalizer() => KitTools.EndFabrication();
 }
