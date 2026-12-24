@@ -13,8 +13,8 @@ internal static class SurgicalKits
 {
     private const float KitFillDelay = 0.5f; // seconds, lets the spawned kit appear in the output first
 
-    private static readonly Action<Fabricator, Character?> CancelFabricating =
-        AccessTools.MethodDelegate<Action<Fabricator, Character?>>(AccessTools.Method(typeof(Fabricator), "CancelFabricating"));
+    private static readonly Action<Fabricator, Character?>? CancelFabricating =
+        Reflect.Method<Action<Fabricator, Character?>>(typeof(Fabricator), "CancelFabricating");
 
     /// <returns>false to skip the original Fabricate (a repaint is done here instead)</returns>
     private static bool Prefix(Fabricator __instance, FabricationRecipe? ___fabricatedItem)
@@ -81,7 +81,7 @@ internal static class SurgicalKits
     {
         var oldKit = fabricator.InputContainer.Inventory.AllItems
             .FirstOrDefault(item => !item.Removed && item.Prefab.Identifier == source);
-        if (oldKit == null) { return false; }
+        if (oldKit == null || CancelFabricating == null) { return false; }
 
         CancelFabricating(fabricator, null);
 

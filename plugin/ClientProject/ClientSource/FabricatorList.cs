@@ -14,12 +14,12 @@ internal static class FabricatorList
 {
     private const MapEntityCategory RepaintCategory = MapEntityCategory.Misc;
 
-    private static readonly Func<Fabricator, FabricationRecipe, IReadOnlyDictionary<Identifier, List<Item>>, Character, bool> CanBeFabricated =
-        AccessTools.MethodDelegate<Func<Fabricator, FabricationRecipe, IReadOnlyDictionary<Identifier, List<Item>>, Character, bool>>(
-            AccessTools.Method(typeof(Fabricator), "CanBeFabricated"));
+    private static readonly Func<Fabricator, FabricationRecipe, IReadOnlyDictionary<Identifier, List<Item>>, Character?, bool>? CanBeFabricated =
+        Reflect.Method<Func<Fabricator, FabricationRecipe, IReadOnlyDictionary<Identifier, List<Item>>, Character?, bool>>(
+            typeof(Fabricator), "CanBeFabricated");
 
-    private static readonly Action<Fabricator> HideEmptyItemListCategories =
-        AccessTools.MethodDelegate<Action<Fabricator>>(AccessTools.Method(typeof(Fabricator), "HideEmptyItemListCategories"));
+    private static readonly Action<Fabricator>? HideEmptyItemListCategories =
+        Reflect.Method<Action<Fabricator>>(typeof(Fabricator), "HideEmptyItemListCategories");
 
     private static void Prefix() => Recipes.FilteringFabricator = true;
 
@@ -32,7 +32,7 @@ internal static class FabricatorList
         if (category == null) { return; } // "All": nothing to correct
         try
         {
-            if (!Mods.HasNT) { return; }
+            if (!Mods.HasNT || CanBeFabricated == null || HideEmptyItemListCategories == null) { return; }
             bool showRepaints = category == RepaintCategory;
             bool onlyAvailable = ___availableOnlyTickBox is { Selected: true };
             bool changed = false;

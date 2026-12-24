@@ -30,23 +30,25 @@ internal static class NestedInventory
     private delegate void ShowSubInventoryFn(CharacterInventory inventory, Inventory.SlotReference slotRef, float deltaTime,
         Camera cam, List<Inventory.SlotReference> hideSubInventories, bool isEquippedSubInventory);
 
-    private static readonly ShowSubInventoryFn ShowSubInventory =
-        AccessTools.MethodDelegate<ShowSubInventoryFn>(AccessTools.Method(typeof(CharacterInventory), "ShowSubInventory"));
+    private static readonly ShowSubInventoryFn? ShowSubInventory =
+        Reflect.Method<ShowSubInventoryFn>(typeof(CharacterInventory), "ShowSubInventory");
 
-    private static readonly FieldInfo HideSubInventoriesField = AccessTools.Field(typeof(CharacterInventory), "hideSubInventories");
-    private static readonly FieldInfo HighlightedSubInventorySlotsField = AccessTools.Field(typeof(Inventory), "highlightedSubInventorySlots");
+    private static readonly FieldInfo? HideSubInventoriesField = Reflect.Field(typeof(CharacterInventory), "hideSubInventories");
+    private static readonly FieldInfo? HighlightedSubInventorySlotsField = Reflect.Field(typeof(Inventory), "highlightedSubInventorySlots");
+
+    private static bool Available => ShowSubInventory != null && HideSubInventoriesField != null && HighlightedSubInventorySlotsField != null;
 
     // Private static collections of the game, read on each use in case the game replaces them
     private static List<Inventory.SlotReference> HideSubInventories() =>
-        (List<Inventory.SlotReference>)HideSubInventoriesField.GetValue(null)!;
+        (List<Inventory.SlotReference>)HideSubInventoriesField!.GetValue(null)!;
 
     private static HashSet<Inventory.SlotReference> HighlightedSubInventorySlots() =>
-        (HashSet<Inventory.SlotReference>)HighlightedSubInventorySlotsField.GetValue(null)!;
+        (HashSet<Inventory.SlotReference>)HighlightedSubInventorySlotsField!.GetValue(null)!;
 
     private static void Postfix(CharacterInventory __instance, float deltaTime, Camera cam)
     {
         var character = Character.Controlled;
-        if (character == null || __instance.Owner == null || __instance.Owner.ID != character.ID) { return; }
+        if (!Available || character == null || __instance.Owner == null || __instance.Owner.ID != character.ID) { return; }
         try
         {
             RestoreFrames(character);
@@ -109,7 +111,7 @@ internal static class NestedInventory
     {
         if (!open.Remove(id, out var entry)) { return; }
         entry.Container.Inventory.HideTimer = 0f;
-        HighlightedSubInventorySlots().Remove(entry.Slot);
+        if (Available) { HighlightedSubInventorySlots().Remove(entry.Slot); }
     }
 
     private static void OpenHoveredMedkit(CharacterInventory inventory, Character character, float deltaTime, Camera cam)
@@ -127,7 +129,7 @@ internal static class NestedInventory
 
         FreezeFrame(container);
         slot.Inventory = container.Inventory;
-        ShowSubInventory(inventory, slot, deltaTime, cam, HideSubInventories(), false);
+        ShowSubInventory!(inventory, slot, deltaTime, cam, HideSubInventories(), false);
         open[id] = new Entry { Slot = slot, Container = container };
     }
 

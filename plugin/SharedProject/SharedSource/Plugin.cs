@@ -13,8 +13,8 @@ public sealed class Plugin : IBarotraumaPlugin
 
     public void Init()
     {
-        // Every [HarmonyPatch] class in this assembly; client-only ones are compiled into the client build only.
-        Harmony.PatchAll();
+        // Every [HarmonyPatch] class in this assembly, one at a time; client-only ones exist in the client build only.
+        Reflect.PatchAll(Harmony.GetHarmony());
         UniformPockets.ApplyToExistingItems();
 #if CLIENT
         NtcsHealthMenu.Init();
