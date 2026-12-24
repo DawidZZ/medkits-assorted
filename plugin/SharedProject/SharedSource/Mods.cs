@@ -2,10 +2,6 @@ using Barotrauma;
 
 namespace MedkitsAssorted;
 
-/// <summary>
-/// Optional mods and talent trees. Checked on demand (with a short cache) rather than once at load, because other
-/// content packages may be loaded after this one and the enabled mods can change without restarting the game.
-/// </summary>
 internal static class Mods
 {
     private const double CacheSeconds = 5.0;
@@ -16,14 +12,12 @@ internal static class Mods
     private static readonly HashSet<Identifier> freeRecipes = new();
     private static readonly HashSet<Identifier> reportedMissing = new();
 
-    /// <summary>Neurotrauma or Neurotrauma CS.</summary>
     public static bool HasNT { get { Refresh(); return hasNt; } }
 
     public static bool HasNTCS { get { Refresh(); return hasNtcs; } }
 
     public static bool IsTalentMissing(Identifier talent) { Refresh(); return missingTalents.Contains(talent); }
 
-    /// <summary>Recipe of a talent that isn't in any talent tree (another mod overrides the medic tree).</summary>
     public static bool IsFreeRecipe(Identifier recipe) { Refresh(); return freeRecipes.Contains(recipe); }
 
     public static void Reset()
@@ -48,7 +42,7 @@ internal static class Mods
         {
             foreach (var (talent, recipes) in Config.TalentRecipes)
             {
-                if (TreeTalents.IsInAnyTree(talent)) { continue; }
+                if (GameTalentTrees.IsInAnyTree(talent)) { continue; }
                 missingTalents.Add(talent);
                 foreach (var recipe in recipes) { freeRecipes.Add(recipe); }
                 if (reportedMissing.Add(talent))

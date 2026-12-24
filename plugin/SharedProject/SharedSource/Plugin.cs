@@ -3,9 +3,6 @@ using Barotrauma.Plugins;
 
 namespace MedkitsAssorted;
 
-/// <summary>
-/// Entry point of the Medkits Assorted plugin. Replaces the former LuaCs scripts (Lua/ folder, up to 1.2.0).
-/// </summary>
 public sealed class Plugin : IBarotraumaPlugin
 {
     internal static readonly IHarmonyProvider Harmony = PluginServiceProvider.GetService<IHarmonyProvider>();
@@ -13,7 +10,6 @@ public sealed class Plugin : IBarotraumaPlugin
 
     public void Init()
     {
-        // Every [HarmonyPatch] class in this assembly, one at a time; client-only ones exist in the client build only.
         Reflect.PatchAll(Harmony.GetHarmony());
         TreeTalents.Patch(Harmony.GetHarmony());
         UniformPockets.ApplyToExistingItems();
@@ -33,8 +29,7 @@ public sealed class Plugin : IBarotraumaPlugin
 
     public void Dispose()
     {
-        // Harmony patches and hooks registered through the plugin services are removed by the game.
-        TreeTalents.Unload(); // before the game removes the patches
+        TreeTalents.Unload();
         Mods.Reset();
         Clothing.Reset();
         Log.Reset();
