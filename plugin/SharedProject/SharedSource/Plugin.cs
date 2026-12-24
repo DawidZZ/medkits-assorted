@@ -16,6 +16,7 @@ public sealed class Plugin : IBarotraumaPlugin
         // Every [HarmonyPatch] class in this assembly, one at a time; client-only ones exist in the client build only.
         Reflect.PatchAll(Harmony.GetHarmony());
         UniformPockets.ApplyToExistingItems();
+        CoolersTalent.Sync();
 #if CLIENT
         NtcsHealthMenu.Init();
 #endif
@@ -23,6 +24,7 @@ public sealed class Plugin : IBarotraumaPlugin
 
     public void OnContentLoaded()
     {
+        CoolersTalent.Sync();
 #if CLIENT
         NtcsHealthMenu.TryPatch();
 #endif
@@ -31,6 +33,7 @@ public sealed class Plugin : IBarotraumaPlugin
     public void Dispose()
     {
         // Harmony patches and hooks registered through the plugin services are removed by the game.
+        CoolersTalent.Unload(); // before the game removes the patches
         Mods.Reset();
         Clothing.Reset();
         Log.Reset();
