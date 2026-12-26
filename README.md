@@ -63,7 +63,7 @@ The talents are added by the plugin to whichever medic tree is loaded, so the mo
 works with mods that change it (e.g. NTCS Grafting), in any load order. If another mod has rearranged the rows, a
 talent goes into the last row of its subtree; if the subtree is missing, the talent is left out and its items are
 unlocked for everyone. With Organ Transport Assorted enabled, its Slightly Used
-talent is added the same way.
+and Organ Courier talents are added the same way.
 
 ## Medkits Assorted Lite
 

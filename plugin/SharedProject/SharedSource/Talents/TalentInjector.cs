@@ -21,6 +21,7 @@ internal static class TalentInjector
         new(Config.AlwaysPrepared, "medical_primary".ToIdentifier(), "blooddonor".ToIdentifier(), () => true),
         new(Config.FirstResponder, "medic".ToIdentifier(), "medicalexpertise".ToIdentifier(), () => true),
         new(Config.SlightlyUsed, "medic".ToIdentifier(), "drsubmarine".ToIdentifier(), OrganTransportEnabled),
+        new(Config.OrganCourier, "medic".ToIdentifier(), "medicalassistance".ToIdentifier(), OrganTransportEnabled),
     };
 
     private static readonly ConditionalWeakTable<XElement, Built> built = new();

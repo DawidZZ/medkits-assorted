@@ -35,12 +35,13 @@ internal static class Config
     public static readonly Identifier FirstResponder = "mka_firstresponder".ToIdentifier();
     public static readonly Identifier AlwaysPrepared = "mka_alwaysprepared".ToIdentifier();
     public static readonly Identifier SlightlyUsed = "cla_slightlyused".ToIdentifier();
+    public static readonly Identifier OrganCourier = "cla_organcourier".ToIdentifier();
 
-    public static readonly HashSet<Identifier> SlightlyUsedItems = new()
+    public static readonly Dictionary<Identifier, Identifier> TalentLockedItems = new()
     {
-        "cla_limbperfusionbox".ToIdentifier(),
-        "cla_perfusionbox".ToIdentifier(),
-        "cla_transplantbackpack".ToIdentifier(),
+        ["cla_limbperfusionbox".ToIdentifier()] = SlightlyUsed,
+        ["cla_perfusionbox".ToIdentifier()] = SlightlyUsed,
+        ["cla_transplantbackpack".ToIdentifier()] = OrganCourier,
     };
 
     public static readonly Dictionary<Identifier, Identifier[]> TalentRecipes = new()
