@@ -4,13 +4,8 @@ using HarmonyLib;
 
 namespace MedkitsAssorted;
 
-/// <summary>
-/// Recipe unlocks: talent recipes when the talent isn't in any tree, and the surgical kits (Neurotrauma):
-/// Basic Surgical Kit with NTCS, the white Large Surgical Kit for everyone, the red one with Always Prepared.
-/// </summary>
 internal static class Recipes
 {
-    /// <summary>Set while the fabricator UI filters its list (client), so every kit recipe shows up there.</summary>
     internal static bool FilteringFabricator { get; set; }
 
     public static bool IsUnlocked(Character character, Identifier id)
@@ -27,7 +22,6 @@ internal static class Recipes
         return false;
     }
 
-    /// <summary>The kit a repaint recipe is made from, or null if the recipe isn't a repaint (one ingredient: the other kit).</summary>
     public static Identifier? RepaintSource(FabricationRecipe recipe)
     {
         if (recipe.TargetItem == null || !Config.KitRepaints.TryGetValue(recipe.TargetItem.Identifier, out var source)) { return null; }
@@ -49,7 +43,6 @@ internal static class Recipes
         }
     }
 
-    /// <summary>The red kit's repaint recipe needs no talent (the regular red kit recipe does).</summary>
     [HarmonyPatch(typeof(Fabricator), nameof(Fabricator.MissingRequiredRecipe))]
     private static class MissingRequiredRecipePatch
     {

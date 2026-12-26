@@ -1,13 +1,10 @@
 <Project>
   <PropertyGroup>
-    <!-- Assemblies are named MedkitsAssortedClient.dll / MedkitsAssortedServer.dll -->
     <ModName>MedkitsAssorted</ModName>
     <RepositoryURL>https://github.com/DawidZZ/medkits-assorted</RepositoryURL>
 
-    <!-- Private members are reached through Harmony (___field injection, AccessTools), not publicized assemblies -->
     <UsePublicizedAssemblies>false</UsePublicizedAssemblies>
 
-    <!-- The built plugin goes straight into the content package: MedkitsAssorted/<Platform>/<Client|Server>/ -->
     <ModDeployDir>$(MSBuildThisFileDirectory)..</ModDeployDir>
   </PropertyGroup>
 </Project>

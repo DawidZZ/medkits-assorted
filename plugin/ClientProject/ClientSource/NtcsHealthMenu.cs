@@ -4,11 +4,6 @@ using HarmonyLib;
 
 namespace MedkitsAssorted;
 
-/// <summary>
-/// The Basic Surgical Kit enables the surgical tool buttons in the Neurotrauma CS health menu, like NTCS's own
-/// surgery kit. NTCS is a LuaCs C# mod, not a plugin, so its type is looked up at runtime once LuaCs has loaded it.
-/// If it isn't found by the first round, Inventory.FindItemByIdentifier("surgerykit") also accepts a basic kit.
-/// </summary>
 internal static class NtcsHealthMenu
 {
     private const string ButtonsHuiType = "Neurotrauma.ClientSource.ButtonsHUI";
@@ -32,7 +27,6 @@ internal static class NtcsHealthMenu
         patchedNtcs = patchedFallback = false;
     }
 
-    /// <summary>Patches NTCS if it's loaded. Safe to call repeatedly.</summary>
     public static bool TryPatch()
     {
         if (patchedNtcs) { return true; }
@@ -63,7 +57,6 @@ internal static class NtcsHealthMenu
         catch (Exception e) { Log.ReportOnce("ntcsfallback", "Failed to patch the item lookup for the Basic Surgical Kit", e); }
     }
 
-    /// <summary>LuaCs loads C# mods into their own load contexts, all of which are listed by the AppDomain.</summary>
     private static Type? FindType(string fullName)
     {
         foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())

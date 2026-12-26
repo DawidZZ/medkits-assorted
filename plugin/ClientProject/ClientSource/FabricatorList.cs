@@ -4,11 +4,6 @@ using HarmonyLib;
 
 namespace MedkitsAssorted;
 
-/// <summary>
-/// The fabricator groups recipes by the target item's category, so the repaint recipes would sit with the kits in
-/// Equipment. A recipe has no category of its own (and the red kit's repaint shares its target with the regular
-/// recipes), so the category filter is corrected afterwards: repaints are hidden under Equipment and shown under Misc.
-/// </summary>
 [HarmonyPatch(typeof(Fabricator), "FilterEntities")]
 internal static class FabricatorList
 {
@@ -29,7 +24,7 @@ internal static class FabricatorList
         Dictionary<Identifier, List<Item>> ___availableIngredients, GUITextBlock? ___nothingToShowText)
     {
         Recipes.FilteringFabricator = false;
-        if (category == null) { return; } // "All": nothing to correct
+        if (category == null) { return; }
         try
         {
             if (!Mods.HasNT || CanBeFabricated == null || HideEmptyItemListCategories == null) { return; }
@@ -57,14 +52,12 @@ internal static class FabricatorList
         catch (Exception e) { Log.ReportOnce("repaintlist", "Error while sorting repaint recipes in the fabricator", e); }
     }
 
-    /// <summary>Clears the flag even if the original method throws.</summary>
     private static void Finalizer() => Recipes.FilteringFabricator = false;
 
     private static bool MatchesFilter(FabricationRecipe recipe, string? filter) =>
         string.IsNullOrWhiteSpace(filter) ||
         recipe.DisplayName.Value.Contains(filter, StringComparison.OrdinalIgnoreCase);
 
-    /// <summary>Same rule as the recipe unlocks: the Basic Surgical Kit needs NTCS.</summary>
     private static bool Unlocked(FabricationRecipe recipe)
     {
         var target = recipe.TargetItem.Identifier;

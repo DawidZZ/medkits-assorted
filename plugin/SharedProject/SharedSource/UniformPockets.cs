@@ -4,11 +4,6 @@ using HarmonyLib;
 
 namespace MedkitsAssorted;
 
-/// <summary>
-/// Items tagged <c>mka_medicpocket</c> (the Medkit) fit the pockets of medic uniforms, and items tagged
-/// <c>mka_uniformpocket</c> (the IFAK) the small-item pockets of any uniform: the tags are added to the uniforms'
-/// containable item rules when the containers load. Other mods can tag their items to use this.
-/// </summary>
 [HarmonyPatch(typeof(ItemContainer), nameof(ItemContainer.OnItemLoaded))]
 internal static class UniformPockets
 {
@@ -18,7 +13,6 @@ internal static class UniformPockets
         catch (Exception e) { Log.ReportOnce("pockets", "Failed to add medkits to uniform pockets", e); }
     }
 
-    /// <summary>Items that loaded before the plugin (e.g. the mod enabled mid-session).</summary>
     public static void ApplyToExistingItems()
     {
         foreach (var item in Item.ItemList.ToList())
