@@ -38,7 +38,7 @@ internal static class Config
 
     public static readonly HashSet<Identifier> SlightlyUsedItems = new()
     {
-        "cla_perfusionunit".ToIdentifier(),
+        "cla_limbperfusionbox".ToIdentifier(),
         "cla_perfusionbox".ToIdentifier(),
     };
 

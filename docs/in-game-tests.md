@@ -12,7 +12,7 @@ Nothing here has run yet: the plugin has not even been compiled (no .NET SDK on 
 - [ ] Vanilla: First Responder sits next to Medical Expertise, Always Prepared in the second row of the main tree. The console says "Talents added to the medic talent tree".
 - [ ] A character who picked them before the update keeps them, and the talent point count is unchanged.
 - [ ] With a mod that overrides the medic tree (NTCS Grafting), in either load order: both talents show up, the other mod's changes stay.
-- [ ] Organ Transport Assorted enabled: Slightly Used sits in the third medic row (next to Dr. Submarine). Without it the perfusion unit/box can't be fabricated; with it they can. Organ Transport disabled: the talent disappears from the tree.
+- [ ] Organ Transport Assorted enabled: Slightly Used sits in the third medic row (next to Dr. Submarine). Without it the organ and limb perfusion boxes (`cla_perfusionbox`, `cla_limbperfusionbox`) can't be fabricated; with it they can. Organ Transport disabled: the talent disappears from the tree.
 - [ ] A tree row with 3 options still looks right in the talent menu.
 - [ ] Multiplayer: picking each talent works and stays picked after the round (the server accepts the choice).
 
