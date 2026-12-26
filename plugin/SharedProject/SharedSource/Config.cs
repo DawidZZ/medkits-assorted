@@ -40,6 +40,7 @@ internal static class Config
     {
         "cla_limbperfusionbox".ToIdentifier(),
         "cla_perfusionbox".ToIdentifier(),
+        "cla_transplantbackpack".ToIdentifier(),
     };
 
     public static readonly Dictionary<Identifier, Identifier[]> TalentRecipes = new()

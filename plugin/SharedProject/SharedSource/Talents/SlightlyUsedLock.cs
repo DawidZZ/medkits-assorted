@@ -16,6 +16,6 @@ internal static class SlightlyUsedLock
             if (character == null || character.HasTalent(Config.SlightlyUsed) || !GameTalentTrees.IsInAnyTree(Config.SlightlyUsed)) { return; }
             __result = true;
         }
-        catch (Exception e) { Log.ReportOnce("tree:lock", "Error while checking a perfusion container recipe", e); }
+        catch (Exception e) { Log.ReportOnce("tree:lock", "Error while checking a Slightly Used recipe", e); }
     }
 }
